@@ -15,3 +15,6 @@ Desktop.ini
 
 # Build-Ausgabe für Freebuff Sites (wird mit `node sites/build.mjs` erzeugt)
 sites/public/
+
+# Wrangler-Zustand lokaler Tests
+.wrangler/

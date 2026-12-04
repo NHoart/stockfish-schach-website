@@ -47,8 +47,8 @@ voll spielbar. Alle Wege, ein anderes Binary zu verwenden, stehen in
 Online spielt die eingebaute WebAssembly-Engine im Besucher-Browser; die lokale
 Stockfish-EXE wird dort nicht verwendet. Deployt wird aus einem Cloud-Chat:
 Änderung auf `main` pushen → Cloud-Chat mit dem Repository öffnen →
-`npm run build:sites` → `sites_deploy` mit `sites/manifest.json`, zuerst Preview,
-dann Production. Deploy und Veröffentlichung sind getrennte Schritte; auch die
+`npm run build:sites` → `sites_deploy` mit `deploy.json`, zuerst Preview,
+dann Production. Der Publish-Knopf baut und deployt dieselbe Fassung. Deploy und Veröffentlichung sind getrennte Schritte; auch die
 Preview-URL ist öffentlich. Details in [sites/README.md](sites/README.md).
 
 ## Technik

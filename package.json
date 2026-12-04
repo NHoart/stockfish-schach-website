@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "build": "node sites/build.mjs",
     "build:sites": "node sites/build.mjs"
   },
   "description": "Lokale Schach-Website gegen die Stockfish-EXE vom Desktop (WebAssembly als Fallback). Laeuft ohne Internet; zum Spielen wird kein npm/Node benoetigt.",

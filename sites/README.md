@@ -11,12 +11,14 @@ npm run build:sites        # oder: node sites/build.mjs
 
 ## Deploy-Ablauf
 
-Deployt wird aus einem **Cloud-Chat**, nicht aus dem lokalen Chat: `sites/manifest.json`
-(Worker `worker.js`, Assets `public/`, `spa:false`) an `sites_deploy` übergeben.
+Das Deployment-Manifest liegt im Projektstamm: `deploy.json` (Worker `sites/worker.js`,
+Assets `sites/public`, `spa:false`). Der Dateiname muss dort stehen, weil der
+**Publish**-Knopf nur `deploy.json`, `sites.manifest.json` oder `freebuff-site.json`
+im Projektstamm erkennt; `sites/public` baut er über `npm run build` selbst.
 
-1. Änderung auf `main` pushen und im Cloud-Chat das Repository öffnen.
-2. `npm run build:sites` ausführen.
-3. Preview mit `sites/manifest.json` deployen und auf der Preview-URL prüfen
+1. Änderung auf `main` pushen und das Repository öffnen (Cloud-Chat oder Publish-Knopf).
+2. `npm run build:sites` ausführen (der Publish-Knopf ruft dasselbe über `npm run build`).
+3. Preview mit `deploy.json` deployen und auf der Preview-URL prüfen
    (WASM spielt, keine `/api`-Requests).
 4. Production separat deployen und veröffentlichen.
 

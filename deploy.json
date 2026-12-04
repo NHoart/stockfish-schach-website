@@ -5,9 +5,9 @@
     {
       "name": "worker.js",
       "type": "esm",
-      "path": "./worker.js"
+      "path": "./sites/worker.js"
     }
   ],
-  "assetsDirectory": "./public",
+  "assetsDirectory": "./sites/public",
   "spa": false
 }
