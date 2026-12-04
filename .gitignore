@@ -1,0 +1,14 @@
+# Werkzeug- und Chat-Artefakte (nicht Teil des Projekts)
+.freebuff/
+.cloud-attachments/
+
+# Abhängigkeiten (package.json dokumentiert nur die Versionen der Bibliotheken)
+node_modules/
+
+# Windows-Systemdateien
+Thumbs.db
+Desktop.ini
+*.lnk
+
+# Logs und temporäre Dateien
+*.log

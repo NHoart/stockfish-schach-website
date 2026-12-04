@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Windows-Starter und PowerShell-Skripte brauchen CRLF
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binärdateien nicht verändern
+*.wasm binary
+*.exe binary
+*.webp binary
+*.png binary

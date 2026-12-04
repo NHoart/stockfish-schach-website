@@ -1,0 +1,11 @@
+{
+  "name": "stockfish-schach-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lokale Schach-Website gegen die Stockfish-EXE vom Desktop (WebAssembly als Fallback). Laeuft ohne Internet; zum Spielen wird kein npm/Node benoetigt.",
+  "license": "GPL-3.0-or-later",
+  "devDependencies": {
+    "chess.js": "1.4.0",
+    "@lichess-org/chessground": "10.1.1"
+  }
+}

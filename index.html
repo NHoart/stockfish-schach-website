@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schach gegen Stockfish</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nNicgZmlsbD0nIzFhMjQzMScvPjx0ZXh0IHg9JzE2JyB5PScyNScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1zaXplPScyMycgZmlsbD0nIzNlY2ZhNCcgZm9udC1mYW1pbHk9J1NlZ29lIFVJIFN5bWJvbCwgQXJpYWwnPuKZnjwvdGV4dD48L3N2Zz4=">
+  <link rel="stylesheet" href="vendor/chessground.base.css">
+  <link rel="stylesheet" href="vendor/chessground.cburnett.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Wird von einem normalen Inline-Skript am Seitenende verborgen, sobald die Seite über http:// läuft.
+       Bei einem Doppelklick auf index.html (file://) bleibt der Hinweis sichtbar, weil der Browser
+       dort keine JavaScript-Module und keine lokale Engine-Schnittstelle zulässt. -->
+  <div id="file-warning" class="file-warning" role="alert">
+    <h2>Bitte über „Start Chess.bat“ öffnen</h2>
+    <p>
+      Diese Seite wurde als lokale Datei geöffnet (<code>file://</code>). Chrome, Edge und Firefox
+      blockieren aus Sicherheitsgründen das Laden von JavaScript-Modulen und den Zugriff auf die
+      lokale Engine-Schnittstelle – Stockfish kann so nicht starten.
+    </p>
+    <p>
+      <strong>So funktioniert es:</strong> Im Projektordner auf <code>Start Chess.bat</code>
+      doppelklicken. Das startet einen kleinen lokalen Server (reine Windows-Bordmittel, kein Python,
+      keine Installation) und öffnet die Seite automatisch im Browser.
+    </p>
+    <p>Danach läuft alles vollständig offline – es wird nichts aus dem Internet geladen.</p>
+  </div>
+
+  <div class="app">
+    <header class="app__header">
+      <h1>Schach gegen Stockfish</h1>
+      <p class="app__sub">Stockfish rechnet lokal auf diesem PC – ohne Internet, ohne Cloud.</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-col">
+        <div class="board-frame">
+          <div id="board" class="board"></div>
+          <div id="promotion" class="promotion" hidden>
+            <div class="promotion__dialog" role="dialog" aria-modal="true" aria-labelledby="promotion-title">
+              <p id="promotion-title" class="promotion__title">Umwandlung – Figur wählen</p>
+              <div class="promotion__options">
+                <button type="button" class="promotion__option" data-promotion="q">
+                  <span class="promotion__glyph">♛</span><span>Dame</span>
+                </button>
+                <button type="button" class="promotion__option" data-promotion="r">
+                  <span class="promotion__glyph">♜</span><span>Turm</span>
+                </button>
+                <button type="button" class="promotion__option" data-promotion="b">
+                  <span class="promotion__glyph">♝</span><span>Läufer</span>
+                </button>
+                <button type="button" class="promotion__option" data-promotion="n">
+                  <span class="promotion__glyph">♞</span><span>Springer</span>
+                </button>
+              </div>
+              <button type="button" class="promotion__cancel" id="promotion-cancel">Abbrechen</button>
+            </div>
+          </div>
+        </div>
+        <p id="engine-note" class="engine-note">Engine wird geladen …</p>
+      </section>
+
+      <aside class="panel">
+        <section class="card card--status">
+          <h2 class="card__title">Status</h2>
+          <p id="status-headline" class="status__headline" aria-live="polite">Partie wird vorbereitet …</p>
+          <p id="status-detail" class="status__detail"></p>
+          <div id="thinking" class="thinking" hidden>
+            <span class="thinking__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Stockfish rechnet …</span>
+          </div>
+          <p id="engine-info" class="engine-info"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card__title">Partie</h2>
+          <div class="field">
+            <span class="field__label" id="side-label">Stockfish spielt</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="side-label">
+              <label>
+                <input type="radio" name="engine-side" value="w">
+                <span>Weiß</span>
+              </label>
+              <label>
+                <input type="radio" name="engine-side" value="b" checked>
+                <span>Schwarz</span>
+              </label>
+            </div>
+            <p class="field__hint">Ein Wechsel startet sofort eine neue Partie.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="depth">
+              Suchtiefe <output id="depth-value" class="depth-value" for="depth">18</output>
+            </label>
+            <input type="range" id="depth" min="1" max="30" step="1" value="18">
+            <p class="field__hint">Standard 18. Höher spielt stärker, braucht aber mehr Zeit.</p>
+          </div>
+
+          <div class="buttons">
+            <button id="new-game" class="btn btn--primary" type="button">Neue Partie</button>
+            <button id="undo" class="btn" type="button" disabled>Zug zurücknehmen</button>
+          </div>
+        </section>
+
+        <section class="card card--moves">
+          <h2 class="card__title">Zugliste</h2>
+          <div class="moves" id="moves">
+            <p class="moves__empty" id="moves-empty">Noch keine Züge.</p>
+            <table class="moves__table" id="moves-table" hidden>
+              <thead>
+                <tr><th scope="col">#</th><th scope="col">Weiß</th><th scope="col">Schwarz</th></tr>
+              </thead>
+              <tbody id="moves-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="app__footer">
+      <span>Läuft vollständig offline – keine CDN- oder Internet-Abhängigkeiten.</span>
+      <span>Stockfish (GPLv3) · Chessground (GPLv3) · chess.js (BSD-2-Clause) – siehe <code>LIZENZEN.md</code></span>
+    </footer>
+  </div>
+
+  <script>
+    // Nur der file://-Hinweis: keine App-Logik, funktioniert auch ohne Module.
+    if (location.protocol === "file:") {
+      document.getElementById("engine-note").textContent =
+        "Engine nicht verfügbar – bitte die Seite über „Start Chess.bat“ öffnen.";
+    } else {
+      document.getElementById("file-warning").hidden = true;
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
