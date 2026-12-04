@@ -1,8 +1,26 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="mitternacht">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Farbschema vor dem ersten Zeichnen setzen, damit beim Laden nichts aufblitzt.
+    // Die Automatik wird dabei sofort auf das helle oder dunkle System-Theme abgebildet.
+    // Die Abbildung muss zu SYSTEM_LIGHT_THEME/SYSTEM_DARK_THEME in js/ui.js passen.
+    (() => {
+      try {
+        const preference = localStorage.getItem("schach.theme");
+        const prefersDark =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme =
+          preference === "system" ? (prefersDark ? "mitternacht" : "tageslicht") : preference;
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        // Blockierter Speicher: Es bleibt beim Standard-Farbschema.
+      }
+    })();
+  </script>
   <title>Schach gegen Stockfish</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nNicgZmlsbD0nIzFhMjQzMScvPjx0ZXh0IHg9JzE2JyB5PScyNScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1zaXplPScyMycgZmlsbD0nIzNlY2ZhNCcgZm9udC1mYW1pbHk9J1NlZ29lIFVJIFN5bWJvbCwgQXJpYWwnPuKZnjwvdGV4dD48L3N2Zz4=">
   <link rel="stylesheet" href="vendor/chessground.base.css">
@@ -119,6 +137,66 @@
             </table>
           </div>
         </section>
+
+        <section class="card">
+          <h2 class="card__title">Darstellung</h2>
+          <div class="field field--last">
+            <span class="field__label" id="theme-label">Farbschema</span>
+            <div class="themes" role="radiogroup" aria-labelledby="theme-label" aria-describedby="theme-hint">
+              <label class="theme theme--auto"
+                title="Folgt dem hellen oder dunklen System-Theme: hell = Tageslicht, dunkel = Mitternacht.">
+                <input type="radio" name="theme" value="system">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Automatisch (System)</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="mitternacht">
+                <input type="radio" name="theme" value="mitternacht" checked>
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Mitternacht</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="tageslicht">
+                <input type="radio" name="theme" value="tageslicht">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Tageslicht</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="sandstein">
+                <input type="radio" name="theme" value="sandstein">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Sandstein</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="ozean">
+                <input type="radio" name="theme" value="ozean">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Ozean</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="wald">
+                <input type="radio" name="theme" value="wald">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Wald</span>
+                </span>
+              </label>
+              <label class="theme" data-theme="samt">
+                <input type="radio" name="theme" value="samt">
+                <span class="theme__body">
+                  <span class="theme__preview" aria-hidden="true"></span>
+                  <span class="theme__name">Samt</span>
+                </span>
+              </label>
+            </div>
+            <p class="field__hint" id="theme-hint">Gilt sofort und wird auf diesem Gerät gespeichert. „Automatisch“ folgt dem hellen oder dunklen System-Theme.</p>
+          </div>
+        </section>
       </aside>
     </main>
 
@@ -131,6 +209,22 @@
       </span>
     </footer>
   </div>
+
+  <script>
+    // Die gespeicherte Kachel (auch „Automatisch“) sofort markieren, bevor die
+    // Module laden. Sonst wäre kurz „Mitternacht“ ausgewählt, obwohl die Seite
+    // bereits im gespeicherten Farbschema gezeichnet ist.
+    (() => {
+      try {
+        const theme = localStorage.getItem("schach.theme");
+        for (const input of document.querySelectorAll('input[name="theme"]')) {
+          if (input.value === theme) input.checked = true;
+        }
+      } catch (error) {
+        // Ohne localStorage bleibt die Standardauswahl markiert.
+      }
+    })();
+  </script>
 
   <!-- lokal-only:start -->
   <script>

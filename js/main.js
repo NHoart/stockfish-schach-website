@@ -58,6 +58,7 @@ function snapshot() {
     engineColor: state.engineColor,
     lastMove: game.lastMove,
     checkSquare: game.checkSquare(),
+    matedKing: game.matedKingSquare(),
     status: game.status(),
     movePairs: game.movePairs(),
     moveCount: game.moveCount,

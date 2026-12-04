@@ -148,6 +148,12 @@ dem Projektordner; so lässt sich der ganze Ordner samt Engine kopieren. Ein
    sodass du wieder am Zug bist.
 7. **Neue Partie** setzt das Brett zurück und lässt Stockfish – falls es Weiß spielt –
    sofort eröffnen.
+8. **Farbschema** unter „Darstellung“ wählen: sechs Themes von „Mitternacht“ über
+   „Tageslicht“ und „Sandstein“ bis „Ozean“, „Wald“ und „Samt“. Alternativ folgt
+   „Automatisch (System)“ dem hellen bzw. dunklen System-Theme (hell: Tageslicht,
+   dunkel: Mitternacht) und wechselt mit, sobald Windows oder der Browser das
+   Farbschema ändert. Die Wahl gilt sofort für Oberfläche und Brett und wird lokal
+   auf diesem Gerät gespeichert.
 
 ### Was die Anzeigen bedeuten
 

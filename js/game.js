@@ -102,16 +102,26 @@ export class ChessGame {
     return dests;
   }
 
-  /** Feld des Königs, der im Schach steht – sonst null. */
-  checkSquare() {
-    if (!this.#chess.inCheck()) return null;
-    const color = this.#chess.turn();
+  /** Feld des Königs einer Farbe – oder null, wenn er nicht auf dem Brett steht. */
+  kingSquare(color) {
     for (const row of this.#chess.board()) {
       for (const square of row) {
         if (square && square.type === "k" && square.color === color) return square.square;
       }
     }
     return null;
+  }
+
+  /** Feld des mattgesetzten Königs – sonst null. */
+  matedKingSquare() {
+    if (!this.#chess.isCheckmate()) return null;
+    return this.kingSquare(this.#chess.turn());
+  }
+
+  /** Feld des Königs, der im Schach steht – sonst null. */
+  checkSquare() {
+    if (!this.#chess.inCheck()) return null;
+    return this.kingSquare(this.#chess.turn());
   }
 
   /**
