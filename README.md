@@ -5,8 +5,6 @@ Alles läuft lokal: kein Internet, kein Cloud-Dienst, keine Installation, kein P
 kein Node.js. Ein Doppelklick startet einen kleinen PowerShell-Server, der die
 Stockfish-EXE über UCI steuert und die Seite im Browser öffnet.
 
-**Windows 10/11 · keine Installation · kein Internet · kein Python, kein Node.js**
-
 ## Funktionen
 
 * **Echte Stockfish-EXE als Gegner** – als Kindprozess gestartet, über UCI gesteuert,
@@ -59,6 +57,8 @@ zyklisch ab. Ohne EXE startet `js/engine.js` stattdessen
 
 Das Projekt bündelt Stockfish.js 19.0.1 (WebAssembly-Build), Chessground 10.1.1 und
 chess.js 1.4.0 lokal. Durch Chessground (GPL-3.0) steht das Gesamtwerk unter
-**GPL-3.0-or-later**; die Lizenztexte liegen in `licenses/`, Details in
-[LIZENZEN.md](LIZENZEN.md). Die vom Nutzer bereitgestellte Stockfish-EXE ist nicht Teil
-dieses Projekts.
+**GPL-3.0-or-later**; die Lizenztexte liegen in `licenses/`, Details und Prüfsummen der
+eingebundenen Dateien in [LIZENZEN.md](LIZENZEN.md). Die vom Nutzer bereitgestellte
+Stockfish-EXE ist nicht Teil dieses Projekts.
+
+© 2026 NHoart – veröffentlicht unter GPL-3.0-or-later, siehe [LICENSE](LICENSE).

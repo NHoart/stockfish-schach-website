@@ -53,7 +53,25 @@ liegen im Ordner `licenses/`.
 `server.ps1`, `Start Chess.bat`, `engine-path.txt` – erstellt für dieses Projekt.
 Durch die Einbindung von Chessground (GPL-3.0) steht das Gesamtwerk unter GPL-3.0.
 
+© 2026 NHoart – veröffentlicht unter **GPL-3.0-or-later**; der vollständige Lizenztext
+liegt in `LICENSE`.
+
 ## 6. Keine Netzwerkabhängigkeiten
 
 Zur Laufzeit werden keine Dateien von externen Servern geladen. Es gibt keine
 CDN-Verweise, keine Web-Fonts und keine Analyse- oder Tracking-Skripte.
+
+## 7. Prüfsummen der eingebundenen Dateien
+
+Die SHA-256-Prüfsummen beziehen sich auf die Dateien, wie sie in diesem Repository
+liegen. Damit lässt sich jede gebündelte Datei genau einer der oben genannten Versionen
+zuordnen und nach einem Download prüfen (Windows: `Get-FileHash <Datei> -Algorithm SHA256`).
+
+| Datei | Herkunft / Version | SHA-256 |
+| --- | --- | --- |
+| `engine/stockfish-19-lite-single.js` | stockfish.js 19.0.1 | `ccb130d7ff29408531c47d859a49f91d59d4f482d05a53eb1a3231a4f624c91a` |
+| `engine/stockfish-19-lite-single.wasm` | stockfish.js 19.0.1 | `ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de` |
+| `vendor/chessground.min.js` | Chessground 10.1.1 | `878c755e2aa1105d646d149266817fd96ecabe9bbefca65f445306273ab7196b` |
+| `vendor/chessground.base.css` | Chessground 10.1.1 | `fbfa4b0e791c58c9e793161e543ce712d85663318a82e547aee7db8f817770f2` |
+| `vendor/chessground.cburnett.css` | Chessground 10.1.1 | `f9216192b5383a83e62a81de1cf58520f7c251f6f24930f5710a3c797f78ced4` |
+| `vendor/chess.js` | chess.js 1.4.0 | `6ec742c5b513c309938634dbc29b7fa302b37da6e8adebcded0694290582a22a` |
