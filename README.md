@@ -39,6 +39,18 @@ sonst spielt die eingebaute WebAssembly-Version – die Seite bleibt also auch o
 voll spielbar. Alle Wege, ein anderes Binary zu verwenden, stehen in
 [Anleitung.md](Anleitung.md#2-welche-engine-spielt).
 
+## Online-Fassung
+
+* **Production:** https://schach-gegen-stockfish-gz1tyj.freebuff.site
+* **Preview:** https://schach-gegen-stockfish-gz1tyj-preview.freebuff.site
+
+Online spielt die eingebaute WebAssembly-Engine im Besucher-Browser; die lokale
+Stockfish-EXE wird dort nicht verwendet. Deployt wird aus einem Cloud-Chat:
+Änderung auf `main` pushen → Cloud-Chat mit dem Repository öffnen →
+`npm run build:sites` → `sites_deploy` mit `sites/manifest.json`, zuerst Preview,
+dann Production. Deploy und Veröffentlichung sind getrennte Schritte; auch die
+Preview-URL ist öffentlich. Details in [sites/README.md](sites/README.md).
+
 ## Technik
 
 Ein PowerShell-`HttpListener` liefert die statischen Dateien aus und stellt unter
