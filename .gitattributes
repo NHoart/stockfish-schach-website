@@ -6,6 +6,3 @@
 
 # Binärdateien nicht verändern
 *.wasm binary
-*.exe binary
-*.webp binary
-*.png binary

@@ -79,7 +79,7 @@ Fährst du mit der Maus über diese Zeile, zeigt der Tooltip den vollen Pfad der
 zum Beispiel:
 
 ```
-C:\Users\noahh\Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe
+C:\Users\DeinName\Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe
 ```
 
 Danach `Start Chess.bat` neu starten. Alternativ kannst du den Pfad direkt übergeben:

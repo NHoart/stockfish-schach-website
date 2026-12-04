@@ -1,5 +1,7 @@
 # Pfad zur Stockfish-EXE, die die Website als Gegner verwendet.
 # Eine Zeile, # am Anfang ist ein Kommentar. Relativ zum Projektordner oder absolut.
-# Wird der Pfad hier nicht gefunden, sucht server.ps1 automatisch auf dem Desktop
-# nach stockfish*.exe und nutzt sonst die eingebaute WebAssembly-Version.
-C:\Users\noahh\Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe
+# Bleibt der Eintrag leer, sucht server.ps1 automatisch auf dem Desktop nach
+# stockfish*.exe und nutzt sonst die eingebaute WebAssembly-Version.
+#
+# Beispiel (Pfad und Backslashes anpassen):
+# C:\Users\DeinName\Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe
