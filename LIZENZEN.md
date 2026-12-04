@@ -1,10 +1,10 @@
 # Lizenz- und Herkunftshinweise
 
-Diese Website bündelt fremde Open-Source-Bestandteile lokal im Ordner. Alle
+Diese Website bündelt fremde Open-Source-Bestandteile im Projekt. Alle
 Bestandteile bleiben unter ihren jeweiligen Lizenzen; die vollständigen Lizenztexte
 liegen im Ordner `licenses/`.
 
-## 1. Stockfish 19 (eingebaute WebAssembly-Engine, Fallback)
+## 1. Stockfish 19 (eingebaute WebAssembly-Engine)
 
 * Dateien: `engine/stockfish-19-lite-single.js`, `engine/stockfish-19-lite-single.wasm`
 * Herkunft: Stockfish.js 19.0.1 von Nathan Rugg – <https://github.com/nmrugg/stockfish.js>
@@ -14,13 +14,16 @@ liegen im Ordner `licenses/`.
   `licenses/stockfish-GPL-3.0.txt`
 * Der Quelltext der Engine ist über die oben genannten Projekte öffentlich verfügbar.
   Die hier verwendeten Build-Dateien sind unverändert übernommen.
-* Diese Engine läuft nur, wenn keine Stockfish-EXE gefunden wird.
+* Lokal läuft sie nur, wenn keine Stockfish-EXE gefunden wird. Auf einer rein
+  statischen Fassung ohne lokalen Server (z. B. Freebuff Sites) ist sie die Engine.
 
 ## 2. Stockfish-EXE auf dem Desktop (nicht Teil dieses Projekts)
 
-* Die Website startet die vom Nutzer selbst bereitgestellte Stockfish-EXE
-  (Standard: `stockfish-windows-x86-64-universal.exe`) als lokalen Kindprozess und
-  steuert sie über das UCI-Protokoll.
+* Nur in der lokalen Fassung startet die Website die vom Nutzer selbst bereitgestellte
+  Stockfish-EXE (Standard: `stockfish-windows-x86-64-universal.exe`) als lokalen
+  Kindprozess und steuert sie über das UCI-Protokoll.
+* In der Online-Fassung ohne lokalen Server (z. B. Freebuff Sites) wird keine EXE
+  gestartet; dort rechnet die eingebaute WebAssembly-Engine im Browser.
 * Es werden **keine Dateien dieser EXE kopiert, verändert oder weitergegeben**. Sie
   liegt außerhalb des Projektordners und bleibt allein Sache des Nutzers.
 * Stockfish steht unter der **GNU General Public License v3.0**; der Quelltext ist
@@ -37,8 +40,9 @@ liegen im Ordner `licenses/`.
 * Lizenz: **GNU General Public License v3.0 oder später** – Text in
   `licenses/chessground-GPL-3.0.txt`
 * Der Quelltext von Chessground ist im oben genannten Repository öffentlich verfügbar.
-  Der gesamte Quelltext dieser Website liegt ebenfalls offen im Projektordner
-  (`index.html`, `css/`, `js/`), wie es die GPL verlangt.
+  Der gesamte Quelltext dieser Website liegt ebenfalls offen im Repository
+  <https://github.com/NHoart/stockfish-schach-website> (`index.html`, `css/`, `js/`),
+  wie es die GPL verlangt.
 
 ## 4. chess.js 1.4.0 (Schachregeln)
 

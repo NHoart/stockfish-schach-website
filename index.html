@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <!-- lokal-only:start -->
   <!-- Wird von einem normalen Inline-Skript am Seitenende verborgen, sobald die Seite über http:// läuft.
        Bei einem Doppelklick auf index.html (file://) bleibt der Hinweis sichtbar, weil der Browser
        dort keine JavaScript-Module und keine lokale Engine-Schnittstelle zulässt. -->
@@ -27,6 +28,7 @@
     </p>
     <p>Danach läuft alles vollständig offline – es wird nichts aus dem Internet geladen.</p>
   </div>
+  <!-- lokal-only:end -->
 
   <div class="app">
     <header class="app__header">
@@ -122,12 +124,18 @@
 
     <footer class="app__footer">
       <span>Läuft vollständig offline – keine CDN- oder Internet-Abhängigkeiten.</span>
-      <span>Stockfish (GPLv3) · Chessground (GPLv3) · chess.js (BSD-2-Clause) – siehe <code>LIZENZEN.md</code></span>
+      <span>
+        Stockfish (GPLv3) · Chessground (GPLv3) · chess.js (BSD-2-Clause) –
+        <a href="LIZENZEN.md" target="_blank" rel="noopener">Lizenzen</a> ·
+        <a href="https://github.com/NHoart/stockfish-schach-website" target="_blank" rel="noopener noreferrer">Quelltext</a>
+      </span>
     </footer>
   </div>
 
+  <!-- lokal-only:start -->
   <script>
     // Nur der file://-Hinweis: keine App-Logik, funktioniert auch ohne Module.
+    // Der Sites-Build entfernt diesen Block samt Hinweis.
     if (location.protocol === "file:") {
       document.getElementById("engine-note").textContent =
         "Engine nicht verfügbar – bitte die Seite über „Start Chess.bat“ öffnen.";
@@ -135,6 +143,7 @@
       document.getElementById("file-warning").hidden = true;
     }
   </script>
+  <!-- lokal-only:end -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

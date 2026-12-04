@@ -51,6 +51,7 @@ zyklisch ab. Ohne EXE startet `js/engine.js` stattdessen
 
 * **[Anleitung.md](Anleitung.md)** – Start, Engine-Auswahl, Bedienung, Fehlerbehebung
 * **[LIZENZEN.md](LIZENZEN.md)** – Herkunft und Lizenzen aller Bestandteile
+* **[sites/README.md](sites/README.md)** – Online-Fassung für Freebuff Sites (Build und Deploy)
 * **[LICENSE](LICENSE)** – vollständiger Lizenztext (GPL-3.0)
 
 ## Lizenz

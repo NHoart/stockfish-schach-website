@@ -13,6 +13,13 @@ import { GameView } from "./ui.js";
 
 const DEFAULT_DEPTH = 18;
 
+/** Nur auf diesen Hosts läuft server.ps1 mit der Stockfish-EXE und /api/… */
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+function hasLocalEngineServer() {
+  return LOCAL_HOSTS.has(location.hostname);
+}
+
 const state = {
   engineColor: BLACK,
   playerColor: WHITE,
@@ -233,8 +240,19 @@ function setDepth(depth) {
  * Bevorzugt die Stockfish-EXE des lokalen Servers. Ist sie nicht vorhanden
  * (oder läuft die Seite ohne server.ps1), wird die eingebaute
  * WebAssembly-Version verwendet.
+ *
+ * Auf einem öffentlichen Host (z. B. Freebuff Sites) gibt es weder server.ps1
+ * noch /api/…; dort wird die WebAssembly-Engine direkt gestartet. Der frühere
+ * Versuch über ServerEngine würde nur einen irreführenden HTTP-404-Hinweis
+ * erzeugen.
  */
 async function createEngine() {
+  if (!hasLocalEngineServer()) {
+    const wasm = new StockfishEngine();
+    await wasm.init();
+    return { engine: wasm, source: "wasm", name: "Stockfish 19", path: "", notice: null };
+  }
+
   const server = new ServerEngine();
 
   try {
@@ -242,7 +260,14 @@ async function createEngine() {
     return { engine: server, source: "exe", name: server.name, path: server.path, notice: null };
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error);
-    console.info("Stockfish-EXE nicht verfügbar, nutze WebAssembly:", reason);
+    // 404 = es gibt gar keine lokale /api/-Schnittstelle (z. B. statisch
+    // gehostet). Dann ist WebAssembly der normale Weg, keine Fehlermeldung.
+    const noLocalApi = Boolean(error && error.status === 404);
+    if (noLocalApi) {
+      console.info("Keine lokale Engine-Schnittstelle, nutze WebAssembly.");
+    } else {
+      console.info("Stockfish-EXE nicht verfügbar, nutze WebAssembly:", reason);
+    }
 
     const wasm = new StockfishEngine();
     await wasm.init();
@@ -252,7 +277,9 @@ async function createEngine() {
       source: "wasm",
       name: "Stockfish 19",
       path: "",
-      notice: `Die Stockfish-EXE konnte nicht verwendet werden: ${reason} Es läuft die eingebaute WebAssembly-Version.`,
+      notice: noLocalApi
+        ? null
+        : `Die Stockfish-EXE konnte nicht verwendet werden: ${reason} Es läuft die eingebaute WebAssembly-Version.`,
     };
   }
 }

@@ -556,6 +556,14 @@ input[type="range"] {
   font-size: 0.78rem;
 }
 
+.app__footer a {
+  color: var(--text);
+  text-decoration-color: rgba(62, 207, 164, 0.55);
+  text-underline-offset: 2px;
+}
+
+.app__footer a:hover { color: var(--accent); }
+
 /* ---------- Schmale Fenster ---------- */
 
 @media (max-width: 980px) {

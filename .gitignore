@@ -12,3 +12,6 @@ Desktop.ini
 
 # Logs und temporäre Dateien
 *.log
+
+# Build-Ausgabe für Freebuff Sites (wird mit `node sites/build.mjs` erzeugt)
+sites/public/

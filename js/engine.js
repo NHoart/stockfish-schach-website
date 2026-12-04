@@ -302,7 +302,12 @@ function sleep(ms) {
 
 async function requestJson(url, options = {}) {
   const response = await fetch(url, { cache: "no-store", ...options });
-  if (!response.ok) throw new Error(`Der lokale Server antwortet mit HTTP ${response.status}.`);
+  if (!response.ok) {
+    const error = new Error(`Der lokale Server antwortet mit HTTP ${response.status}.`);
+    // main.js wertet 404 als "keine lokale /api/-Schnittstelle" (statisch gehostet).
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 
