@@ -51,9 +51,10 @@ liegen im Ordner `licenses/`.
 
 `index.html`, `css/app.css`, `js/main.js`, `js/game.js`, `js/engine.js`, `js/ui.js`,
 `server.ps1`, `Start Chess.bat`, `engine-path.txt` – erstellt für dieses Projekt.
-Durch die Einbindung von Chessground (GPL-3.0) steht das Gesamtwerk unter GPL-3.0.
+Durch die Einbindung von Chessground (GPL-3.0) steht das Gesamtwerk unter
+**GPL-3.0-or-later**.
 
-© 2026 NHoart – veröffentlicht unter **GPL-3.0-or-later**; der vollständige Lizenztext
+© 2026 NHoart – veröffentlicht unter GPL-3.0-or-later; der vollständige Lizenztext
 liegt in `LICENSE`.
 
 ## 6. Keine Netzwerkabhängigkeiten
