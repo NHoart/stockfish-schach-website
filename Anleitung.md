@@ -16,29 +16,27 @@ Es wird nichts aus dem Internet geladen – kein CDN, keine API, kein Cloud-Dien
 1. Öffne den Ordner `Stockfish-Schach-Website` auf dem Desktop.
 2. Doppelklick auf **`Start Chess.bat`**.
 3. Ein kleines schwarzes Fenster öffnet sich, startet den lokalen Server und öffnet
-   die Seite automatisch in deinem Standardbrowser (Standardadresse
-   `http://localhost:8811/`; die tatsächlich verwendete steht im Fenster).
+   die Seite automatisch in deinem Standardbrowser.
 4. **Das schwarze Fenster offen lassen**, solange du spielst. Es beherbergt sowohl den
-   Server als auch die Stockfish-EXE. Schließt du es, werden beide beendet.
+   Server als auch die Stockfish-EXE.
 
-Der **Browser-Tab** lässt sich dagegen jederzeit schließen: Server und Stockfish-EXE
-laufen im schwarzen Fenster weiter, eine laufende Suche wird dabei abgebrochen, und die
-Seite ist sofort wieder da – allerdings mit einer neuen Partie, denn gespeichert wird nichts.
-Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine: Das Öffnen des zweiten unterbricht
-die Suche des ersten, gespielt wird also in einem Tab; das Schließen des einen stoppt auch eine
-laufende Suche des anderen.
+Der **Browser-Tab** lässt sich jederzeit schließen: Server und Stockfish-EXE laufen im
+schwarzen Fenster weiter, eine laufende Suche wird dabei abgebrochen, und die Seite ist
+sofort wieder da – allerdings mit einer neuen Partie, denn gespeichert wird nichts.
+Zwei Tabs teilen sich dieselbe Engine: Öffnen oder Schließen des einen unterbricht die
+Suche des anderen; gespielt wird also in einem Tab.
 
 Wird das Fenster während einer Partie geschlossen, ist die Partie verloren: Die offene Seite
 zeigt unter dem Brett ein „Engine-Problem: …“ (beim Rechnen sofort, sonst mit dem nächsten
 Zug), deine Züge werden nicht mehr beantwortet, und ein Neuladen der Adresse schlägt fehl.
 Herunterfahren und Neustart beenden Server und EXE – danach wieder `Start Chess.bat` starten.
 Im Standby bzw. Ruhezustand werden beide nur pausiert und laufen nach dem Aufwachen weiter;
-eine Suche, die den Standby überdauert, endet an ihrer Zeitgrenze (120 Sekunden lokal,
-5 Minuten online).
+eine Suche, die den Standby überdauert, endet an ihrer Zeitgrenze (120 Sekunden).
 
-Gespielt wird immer über die Adresse, die im schwarzen Fenster steht: Ist 8811 belegt, ist es
-eine zwischen 8812 und 8831. Die Online-Fassung (siehe `README.md`) hat kein Serverfenster:
-Dort läuft die Engine im Browser-Tab selbst und endet mit ihm.
+Gespielt wird immer über die Adresse, die im schwarzen Fenster steht – standardmäßig
+`http://localhost:8811/`, ist der Port belegt, eine zwischen 8812 und 8831. Die Online-Fassung
+(siehe `README.md`) hat kein Serverfenster: Dort läuft die Engine im Browser-Tab selbst und
+endet mit ihm.
 
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
 (`server.ps1`) und nutzt nur Windows-Bordmittel. **Python und Node.js sind nicht nötig.**
