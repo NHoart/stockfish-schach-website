@@ -21,6 +21,10 @@ Es wird nichts aus dem Internet geladen – kein CDN, keine API, kein Cloud-Dien
    Server als auch die Stockfish-EXE. Schließt du es, werden beide beendet und die
    Seite lädt nicht mehr nach.
 
+Der **Browser-Tab** lässt sich dagegen jederzeit schließen: Server und Stockfish-EXE
+laufen im schwarzen Fenster weiter, und `http://localhost:8811/` ist sofort wieder da.
+Nur das Schließen des Fensters beendet beides.
+
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
 (`server.ps1`) und nutzt nur Windows-Bordmittel. **Python und Node.js sind nicht nötig.**
 

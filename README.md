@@ -30,6 +30,10 @@ Stockfish-EXE über UCI steuert und die Seite im Browser öffnet.
    Die Seite öffnet sich unter `http://localhost:8811/`; ist der Port belegt, weicht der
    Starter auf einen freien Port zwischen 8811 und 8831 aus und zeigt die Adresse im Fenster.
 
+Den Browser-Tab kannst du jederzeit schließen – Server und Engine laufen im schwarzen Fenster
+weiter und die Seite ist unter der Adresse sofort wieder da. Erst das Schließen des Fensters
+beendet beides.
+
 `index.html` direkt zu öffnen funktioniert **nicht**: Browser blockieren bei `file://`
 JavaScript-Module und den Zugriff auf die lokale Engine-Schnittstelle. Die Seite weist
 in diesem Fall darauf hin.
