@@ -28,7 +28,8 @@ Stockfish-EXE über UCI steuert und die Seite im Browser öffnet.
 2. Doppelklick auf **`Start Chess.bat`**.
 3. Das schwarze Fenster offen lassen, solange gespielt wird – dort laufen Server und Engine.
    Die Seite öffnet sich unter `http://localhost:8811/`; ist der Port belegt, weicht der
-   Starter auf einen freien Port zwischen 8811 und 8831 aus und zeigt die Adresse im Fenster.
+   Starter auf einen freien Port zwischen 8811 und 8831 aus und zeigt die Adresse im Fenster –
+   gespielt wird dann über diese Adresse, nicht über 8811.
 
 Den Browser-Tab kannst du jederzeit schließen – Server und Engine laufen im schwarzen Fenster
 weiter und die Seite ist unter der Adresse sofort wieder da. Erst das Schließen des Fensters
@@ -39,6 +40,9 @@ Eine laufende Partie ist dann verloren: Die offene Seite zeigt beim nächsten Zu
 Schließt du den Tab mitten in einer Suche, wird nur diese abgebrochen – beim nächsten Öffnen
 beginnt eine neue Partie, denn gespeichert wird nichts. Herunterfahren oder Neustart des PCs
 beendet Server und Engine; Standby bzw. Ruhezustand pausiert beide nur.
+
+Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine: Das Öffnen des zweiten bricht eine
+laufende Suche ab, gespielt wird also in einem Tab; einen davon zu schließen ist unproblematisch.
 
 `index.html` direkt zu öffnen funktioniert **nicht**: Browser blockieren bei `file://`
 JavaScript-Module und den Zugriff auf die lokale Engine-Schnittstelle. Die Seite weist
@@ -58,7 +62,9 @@ voll spielbar. Alle Wege, ein anderes Binary zu verwenden, stehen in
 * **Preview:** https://schach-gegen-stockfish-gz1tyj-preview.freebuff.site
 
 Online spielt die eingebaute WebAssembly-Engine im Besucher-Browser; die lokale
-Stockfish-EXE wird dort nicht verwendet. Deployt wird aus einem Cloud-Chat:
+Stockfish-EXE wird dort nicht verwendet. Ein Serverfenster gibt es dort nicht – die Engine
+läuft im Browser-Tab selbst und endet mit ihm; die Startanleitung oben gilt nur für die lokale
+Fassung. Deployt wird aus einem Cloud-Chat:
 Änderung auf `main` pushen → Cloud-Chat mit dem Repository öffnen →
 `npm run build:sites` → `sites_deploy` mit `deploy.json`, zuerst Preview,
 dann Production. Der Publish-Knopf baut und deployt dieselbe Fassung. Deploy und Veröffentlichung sind getrennte Schritte; auch die

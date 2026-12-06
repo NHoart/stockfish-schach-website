@@ -33,6 +33,12 @@ neue Partie, denn gespeichert wird nichts. Herunterfahren und Neustart beenden S
 danach wieder `Start Chess.bat` starten. Im Standby bzw. Ruhezustand werden beide nur pausiert
 und laufen nach dem Aufwachen weiter.
 
+Gespielt wird immer über die Adresse, die im schwarzen Fenster steht: Ist 8811 belegt, ist es
+eine zwischen 8812 und 8831. Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine – das
+Öffnen des zweiten bricht eine laufende Suche ab, gespielt wird also in einem Tab; einen davon
+zu schließen ist unproblematisch. Die Online-Fassung (siehe `README.md`) hat kein Serverfenster:
+Dort läuft die Engine im Browser-Tab selbst und endet mit ihm.
+
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
 (`server.ps1`) und nutzt nur Windows-Bordmittel. **Python und Node.js sind nicht nötig.**
 
