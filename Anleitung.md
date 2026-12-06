@@ -240,8 +240,8 @@ Online-Fassung). Zum Spielen wird es **nicht** gebraucht, ebenso wenig npm oder 
 | „Bitte über ‚Start Chess.bat‘ öffnen“ | Du hast `index.html` direkt geöffnet. Stattdessen `Start Chess.bat` doppelklicken. |
 | Schwarzes Fenster schließt sich sofort | `server.ps1` per Rechtsklick → „Mit PowerShell ausführen“ starten und die Fehlermeldung lesen. |
 | „Die Stockfish-EXE konnte nicht verwendet werden: …“ | Die EXE wurde nicht gefunden oder ließ sich nicht starten. Pfad in `engine-path.txt` prüfen, danach Server neu starten. Die Seite spielt in der Zwischenzeit mit der WebAssembly-Version. |
-| „Engine-Problem: Die Stockfish-EXE wurde beendet.“ | Die EXE ist abgestürzt oder wurde geschlossen. Serverfenster schließen und `Start Chess.bat` neu starten. |
-| „Engine-Problem: Die Stockfish-EXE reagiert nicht mehr.“ | Die Engine hat auf „stop“ nicht geantwortet und wurde beendet. „Neue Partie“ wählen – der Server startet die EXE beim nächsten Zug neu. |
+| „Engine-Problem: Die Stockfish-EXE wurde beendet.“ (gegebenenfalls mit der ersten Fehlerzeile der EXE dahinter) | Die EXE ist abgestürzt oder wurde geschlossen. Serverfenster schließen und `Start Chess.bat` neu starten. |
+| „Engine-Problem: Die Stockfish-EXE reagiert nicht mehr. Bitte „Neue Partie“ wählen.“ | Die Engine hat auf „stop“ nicht geantwortet und wurde beendet. „Neue Partie“ wählen – der Server startet die EXE beim nächsten Zug neu. |
 | „Engine-Problem: Die Stockfish-EXE hat nicht auf … geantwortet.“ | Die EXE reagiert nicht (z. B. blockiert ein Virenscanner den Start). Pfad prüfen, EXE testweise direkt starten, Server neu starten. |
 | „Engine-Problem: … konnte nicht gestartet werden“ | Meist ein falscher Pfad in `engine-path.txt` oder eine fehlende Datei. |
 | Alte Version läuft noch auf 8811 | Beim Start erkennt der Server eine ältere Instanz (z. B. nach einem Update) und beendet sie automatisch, damit wieder die aktuelle Version auf `http://localhost:8811/` läuft. Ihr schwarzes Fenster schließt sich dabei von selbst; nur wenn sie sich nicht beenden ließ, bleibt es offen und kann dann gefahrlos geschlossen werden (der neue Server ist davon nicht betroffen). |
