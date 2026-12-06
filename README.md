@@ -16,9 +16,10 @@ Stockfish-EXE über UCI steuert und die Seite im Browser öffnet.
 * **Brett mit Chessground** – Klicken oder Ziehen, legale Zielfelder, letzter Zug hervorgehoben.
 * **Zugliste in SAN**, Suchtiefe 1–30, wählbare Seite, „Zug zurücknehmen“ nimmt deinen Zug
   und die Antwort der Engine zurück.
-* **Sechs Farbschemata plus Automatik** – von „Mitternacht“ bis „Tageslicht“,
-  auswählbar unter „Darstellung“; „Automatisch (System)“ folgt dem hellen bzw.
-  dunklen System-Theme. Die Wahl gilt sofort und wird lokal gespeichert.
+* **Sechs Farbschemata plus Automatik** – von „Mitternacht“ über „Tageslicht“,
+  „Sandstein“, „Ozean“ und „Wald“ bis „Samt“, auswählbar unter „Darstellung“;
+  „Automatisch (System)“ folgt dem hellen bzw. dunklen System-Theme. Die Wahl gilt
+  sofort und wird lokal gespeichert.
 * **Null Netzwerkverkehr** – keine CDN-Links, keine Web-Fonts, kein Tracking; WLAN kann
   ausgeschaltet bleiben.
 

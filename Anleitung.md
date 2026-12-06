@@ -160,8 +160,9 @@ dem Projektordner; so lässt sich der ganze Ordner samt Engine kopieren. Ein
 3. **Ziehen:** Figur anklicken (oder mit der Maus ziehen) – die möglichen Zielfelder
    erscheinen als Punkte, bei Schlagzügen als Ring. Zielfeld anklicken, fertig.
 4. **Stockfish antwortet automatisch**, sobald es am Zug ist. Währenddessen steht im
-   Status „Stockfish rechnet …“ mit Tiefe und Bewertung, und das Brett ist gesperrt –
-   es können also nicht versehentlich mehrere Engine-Züge gleichzeitig starten.
+   Status „Stockfish rechnet …“, die Engine-Zeile darunter zeigt Tiefe, Bewertung und
+   Knotenzahl, und das Brett ist gesperrt – es können also nicht versehentlich mehrere
+   Engine-Züge gleichzeitig starten.
 5. **Suchtiefe** mit dem Schieberegler einstellen (Standard **18**, Bereich 1–30).
    Höher = stärker, aber langsamer. Die Einstellung gilt ab dem nächsten Engine-Zug.
    Mit der echten EXE ist Tiefe 18 meist in deutlich unter einer Sekunde erreicht –
@@ -224,6 +225,7 @@ engine/stockfish-19-lite-single.js / .wasm   eingebaute WebAssembly-Engine (Fall
 vendor/                         lokale Kopien von chess.js, Chessground + CSS
 licenses/                       vollständige Lizenztexte
 LIZENZEN.md                     Lizenz- und Herkunftshinweise
+README.md                       Kurzüberblick, Funktionen und Online-Fassung
 Anleitung.md                    diese Datei
 ```
 
