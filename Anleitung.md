@@ -25,13 +25,16 @@ Der **Browser-Tab** lässt sich dagegen jederzeit schließen: Server und Stockfi
 laufen im schwarzen Fenster weiter, eine laufende Suche wird dabei abgebrochen, und die
 Seite ist sofort wieder da – allerdings mit einer neuen Partie, denn gespeichert wird nichts.
 Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine: Das Öffnen des zweiten unterbricht
-die Suche des ersten, gespielt wird also in einem Tab; einen davon zu schließen ist unproblematisch.
+die Suche des ersten, gespielt wird also in einem Tab; das Schließen des einen stoppt auch eine
+laufende Suche des anderen.
 
 Wird das Fenster während einer Partie geschlossen, ist die Partie verloren: Die offene Seite
 zeigt unter dem Brett ein „Engine-Problem: …“ (beim Rechnen sofort, sonst mit dem nächsten
 Zug), deine Züge werden nicht mehr beantwortet, und ein Neuladen der Adresse schlägt fehl.
 Herunterfahren und Neustart beenden Server und EXE – danach wieder `Start Chess.bat` starten.
-Im Standby bzw. Ruhezustand werden beide nur pausiert und laufen nach dem Aufwachen weiter.
+Im Standby bzw. Ruhezustand werden beide nur pausiert und laufen nach dem Aufwachen weiter;
+eine Suche, die den Standby überdauert, endet an ihrer Zeitgrenze (120 Sekunden lokal,
+5 Minuten online).
 
 Gespielt wird immer über die Adresse, die im schwarzen Fenster steht: Ist 8811 belegt, ist es
 eine zwischen 8812 und 8831. Die Online-Fassung (siehe `README.md`) hat kein Serverfenster:

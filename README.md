@@ -34,13 +34,14 @@ Stockfish-EXE über UCI steuert und die Seite im Browser öffnet.
 Den Browser-Tab kannst du jederzeit schließen – nur eine laufende Suche wird dabei abgebrochen,
 Server und Engine laufen im schwarzen Fenster weiter; beim nächsten Öffnen beginnt eine neue
 Partie, denn gespeichert wird nichts. Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine:
-Das Öffnen des zweiten unterbricht die Suche des ersten, gespielt wird also in einem Tab; einen
-davon zu schließen ist unproblematisch.
+Das Öffnen des zweiten unterbricht die Suche des ersten, gespielt wird also in einem Tab; das
+Schließen des einen stoppt auch eine laufende Suche des anderen.
 
 Das Schließen des Fensters beendet beides: Eine laufende Partie ist dann verloren – die offene
 Seite zeigt ein „Engine-Problem: …“ (beim Rechnen sofort, sonst mit dem nächsten Zug), Stockfish
 antwortet nicht mehr, und ein Neuladen der Adresse schlägt fehl. Herunterfahren oder Neustart des
-PCs wirkt genauso; Standby bzw. Ruhezustand pausiert beide nur.
+PCs wirkt genauso; Standby bzw. Ruhezustand pausiert beide nur, und eine Suche, die ihn
+überdauert, endet an ihrer Zeitgrenze (120 Sekunden lokal, 5 Minuten online).
 
 `index.html` direkt zu öffnen funktioniert **nicht**: Browser blockieren bei `file://`
 JavaScript-Module und den Zugriff auf die lokale Engine-Schnittstelle. Die Seite weist
