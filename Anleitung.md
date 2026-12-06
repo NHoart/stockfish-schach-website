@@ -35,8 +35,8 @@ eine Suche, die den Standby überdauert, endet an ihrer Zeitgrenze (120 Sekunden
 
 Gespielt wird immer über die Adresse, die im schwarzen Fenster steht – standardmäßig
 `http://localhost:8811/`, ist der Port belegt, eine zwischen 8812 und 8831. Die Online-Fassung
-(siehe `README.md`) hat kein Serverfenster: Dort läuft die Engine im Browser-Tab selbst und
-endet mit ihm.
+(siehe `README.md`) hat kein Serverfenster: Dort läuft die Engine im Browser-Tab selbst, endet
+mit ihm, und eine Suche bricht spätestens nach 5 Minuten ab.
 
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
 (`server.ps1`) und nutzt nur Windows-Bordmittel. **Python und Node.js sind nicht nötig.**

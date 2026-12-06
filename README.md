@@ -61,8 +61,8 @@ voll spielbar. Alle Wege, ein anderes Binary zu verwenden, stehen in
 
 Online spielt die eingebaute WebAssembly-Engine im Besucher-Browser; die lokale
 Stockfish-EXE wird dort nicht verwendet. Ein Serverfenster gibt es dort nicht – die Engine
-läuft im Browser-Tab selbst und endet mit ihm; die Startanleitung oben gilt nur für die lokale
-Fassung. Deployt wird aus einem Cloud-Chat:
+läuft im Browser-Tab selbst und endet mit ihm, eine Suche bricht spätestens nach 5 Minuten ab;
+die Startanleitung oben gilt nur für die lokale Fassung. Deployt wird aus einem Cloud-Chat:
 Änderung auf `main` pushen → Cloud-Chat mit dem Repository öffnen →
 `npm run build:sites` → `sites_deploy` mit `deploy.json`, zuerst Preview,
 dann Production. Der Publish-Knopf baut und deployt dieselbe Fassung. Deploy und Veröffentlichung sind getrennte Schritte; auch die
