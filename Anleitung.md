@@ -78,10 +78,12 @@ funktioniert. Kurz gesagt:
 
 `server.ps1` sucht beim Start in dieser Reihenfolge nach einer Engine:
 
-1. der Pfad in **`engine-path.txt`** (eine Zeile, relativ oder absolut),
-2. der Pfad aus `Stockfish-Schachberater\stockfish_path.json` (falls vorhanden),
-3. `Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe`,
-4. eine Suche nach `stockfish*.exe` auf dem Desktop – direkt und in `Desktop\stockfish*`-Ordnern.
+1. der mit `-EnginePath` übergebene Pfad (falls angegeben – er geht `engine-path.txt` vor),
+2. der Pfad in **`engine-path.txt`** (eine Zeile, relativ oder absolut),
+3. der Pfad aus `Stockfish-Schachberater\stockfish_path.json` (falls vorhanden),
+4. `Desktop\stockfish-windows-x86-64-universal\stockfish\stockfish-windows-x86-64-universal.exe`,
+5. eine Suche nach `stockfish*.exe` auf dem Desktop – erst in `Desktop\stockfish*`-Ordnern
+   (eine vollständige Installation hat Vorrang), dann als lose Datei direkt auf dem Desktop.
 
 Die gefundene EXE wird als Kindprozess gestartet und über UCI gesteuert. Die Seite
 holt sich Züge und Bewertungen über `http://localhost:<Port>/api/…`.
@@ -140,9 +142,9 @@ dem Projektordner; so lässt sich der ganze Ordner samt Engine kopieren. Ein
   aktiv beendet.
 * Ein PowerShell-Prozess behält das Skript im Speicher, das er beim Start geladen
   hat. Deshalb prüft jeder Start, ob noch eine ältere Instanz läuft: veraltete
-  Instanzen werden beendet, damit immer die aktuelle Fassung auf
-  `http://localhost:8811/` antwortet. Läuft bereits genau diese Fassung, startet
-  der Starter keinen zweiten Server, sondern öffnet nur die Adresse erneut.
+  Instanzen werden beendet, damit die aktuelle Fassung den Port bekommt. Läuft
+  bereits genau diese Fassung, startet der Starter keinen zweiten Server, sondern
+  öffnet nur deren Adresse erneut – sie kann auch 8812–8831 sein.
 
 ---
 
@@ -225,9 +227,9 @@ LIZENZEN.md                     Lizenz- und Herkunftshinweise
 Anleitung.md                    diese Datei
 ```
 
-`package.json` dokumentiert nur die Versionen der eingebundenen Bibliotheken
-(chess.js 1.4.0, Chessground 10.1.1). Zum Spielen wird es **nicht** gebraucht, ebenso
-wenig npm oder Node.js.
+`package.json` dokumentiert die Versionen der eingebundenen Bibliotheken (chess.js 1.4.0,
+Chessground 10.1.1) und enthält die Build-Skripte `build`/`build:sites` (nur für die
+Online-Fassung). Zum Spielen wird es **nicht** gebraucht, ebenso wenig npm oder Node.js.
 
 ---
 
