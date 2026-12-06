@@ -16,27 +16,25 @@ Es wird nichts aus dem Internet geladen – kein CDN, keine API, kein Cloud-Dien
 1. Öffne den Ordner `Stockfish-Schach-Website` auf dem Desktop.
 2. Doppelklick auf **`Start Chess.bat`**.
 3. Ein kleines schwarzes Fenster öffnet sich, startet den lokalen Server und öffnet
-   die Seite automatisch in deinem Standardbrowser (Adresse `http://localhost:8811/`).
+   die Seite automatisch in deinem Standardbrowser (Standardadresse
+   `http://localhost:8811/`; die tatsächlich verwendete steht im Fenster).
 4. **Das schwarze Fenster offen lassen**, solange du spielst. Es beherbergt sowohl den
-   Server als auch die Stockfish-EXE. Schließt du es, werden beide beendet und die
-   Seite lädt nicht mehr nach.
+   Server als auch die Stockfish-EXE. Schließt du es, werden beide beendet.
 
 Der **Browser-Tab** lässt sich dagegen jederzeit schließen: Server und Stockfish-EXE
-laufen im schwarzen Fenster weiter, und `http://localhost:8811/` ist sofort wieder da.
-Nur das Schließen des Fensters beendet beides.
+laufen im schwarzen Fenster weiter, eine laufende Suche wird dabei abgebrochen, und die
+Seite ist sofort wieder da – allerdings mit einer neuen Partie, denn gespeichert wird nichts.
+Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine: Das Öffnen des zweiten unterbricht
+die Suche des ersten, gespielt wird also in einem Tab; einen davon zu schließen ist unproblematisch.
 
 Wird das Fenster während einer Partie geschlossen, ist die Partie verloren: Die offene Seite
-zeigt beim nächsten Zug unter dem Brett ein „Engine-Problem: …“, deine Züge werden nicht mehr
-beantwortet, und ein Neuladen der Adresse schlägt fehl. Das Schließen des Tabs mitten in einer
-Suche bricht nur diese ab (Server und EXE laufen weiter); beim nächsten Öffnen beginnt eine
-neue Partie, denn gespeichert wird nichts. Herunterfahren und Neustart beenden Server und EXE –
-danach wieder `Start Chess.bat` starten. Im Standby bzw. Ruhezustand werden beide nur pausiert
-und laufen nach dem Aufwachen weiter.
+zeigt unter dem Brett ein „Engine-Problem: …“ (beim Rechnen sofort, sonst mit dem nächsten
+Zug), deine Züge werden nicht mehr beantwortet, und ein Neuladen der Adresse schlägt fehl.
+Herunterfahren und Neustart beenden Server und EXE – danach wieder `Start Chess.bat` starten.
+Im Standby bzw. Ruhezustand werden beide nur pausiert und laufen nach dem Aufwachen weiter.
 
 Gespielt wird immer über die Adresse, die im schwarzen Fenster steht: Ist 8811 belegt, ist es
-eine zwischen 8812 und 8831. Zwei gleichzeitig offene Tabs teilen sich dieselbe Engine – das
-Öffnen des zweiten bricht eine laufende Suche ab, gespielt wird also in einem Tab; einen davon
-zu schließen ist unproblematisch. Die Online-Fassung (siehe `README.md`) hat kein Serverfenster:
+eine zwischen 8812 und 8831. Die Online-Fassung (siehe `README.md`) hat kein Serverfenster:
 Dort läuft die Engine im Browser-Tab selbst und endet mit ihm.
 
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
@@ -134,8 +132,9 @@ dem Projektordner; so lässt sich der ganze Ordner samt Engine kopieren. Ein
   entsprechend weniger Threads) und spielt in voller Stärke.
 * Die Suche endet bei der eingestellten **Suchtiefe**; nach spätestens 120 Sekunden
   wird sie vom Server abgebrochen, damit nie dauerhaft CPU belegt wird.
-* Beim Schließen des Serverfensters wird auch die EXE beendet – es bleibt kein
-  Prozess zurück.
+* Beim Schließen des Serverfensters endet die EXE mit: Sie liest ihre Befehle vom Server
+  und bricht ab, wenn diese Verbindung wegfällt. Ein hängender Prozess wird dabei nicht
+  aktiv beendet.
 * Ein PowerShell-Prozess behält das Skript im Speicher, das er beim Start geladen
   hat. Deshalb prüft jeder Start, ob noch eine ältere Instanz läuft: veraltete
   Instanzen werden beendet, damit immer die aktuelle Fassung auf
@@ -241,7 +240,7 @@ wenig npm oder Node.js.
 | „Engine-Problem: Die Stockfish-EXE hat nicht auf … geantwortet.“ | Die EXE reagiert nicht (z. B. blockiert ein Virenscanner den Start). Pfad prüfen, EXE testweise direkt starten, Server neu starten. |
 | „Engine-Problem: … konnte nicht gestartet werden“ | Meist ein falscher Pfad in `engine-path.txt` oder eine fehlende Datei. |
 | Alte Version läuft noch auf 8811 | Beim Start erkennt der Server eine ältere Instanz (z. B. nach einem Update) und beendet sie automatisch, damit wieder die aktuelle Version auf `http://localhost:8811/` läuft. Ihr schwarzes Fenster schließt sich dabei von selbst; nur wenn sie sich nicht beenden ließ, bleibt es offen und kann dann gefahrlos geschlossen werden (der neue Server ist davon nicht betroffen). |
-| Port 8811 belegt | Nur wenn ein **anderes** Programm den Port hält, sucht der Starter den nächsten freien Port (8811–8831) und zeigt die Adresse im Fenster an. |
+| Port 8811 belegt | Hält ein **anderes** Programm oder eine nicht beendbare alte Server-Instanz den Port, sucht der Starter den nächsten freien Port (8811–8831) und zeigt die Adresse im Fenster an. |
 | Nichts reagiert / Brett gesperrt | Stockfish rechnet noch, oder die Partie ist beendet. „Neue Partie“ hilft immer. |
 | Windows zeigt eine Sicherheitswarnung | Die Dateien liegen lokal und sind nicht signiert – „Weitere Informationen“ → „Trotzdem ausführen“. |
 
