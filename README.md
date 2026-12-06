@@ -34,6 +34,12 @@ Den Browser-Tab kannst du jederzeit schließen – Server und Engine laufen im s
 weiter und die Seite ist unter der Adresse sofort wieder da. Erst das Schließen des Fensters
 beendet beides.
 
+Eine laufende Partie ist dann verloren: Die offene Seite zeigt beim nächsten Zug ein
+„Engine-Problem: …“, Stockfish antwortet nicht mehr, und ein Neuladen der Adresse schlägt fehl.
+Schließt du den Tab mitten in einer Suche, wird nur diese abgebrochen – beim nächsten Öffnen
+beginnt eine neue Partie, denn gespeichert wird nichts. Herunterfahren oder Neustart des PCs
+beendet Server und Engine; Standby bzw. Ruhezustand pausiert beide nur.
+
 `index.html` direkt zu öffnen funktioniert **nicht**: Browser blockieren bei `file://`
 JavaScript-Module und den Zugriff auf die lokale Engine-Schnittstelle. Die Seite weist
 in diesem Fall darauf hin.

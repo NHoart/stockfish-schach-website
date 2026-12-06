@@ -25,6 +25,14 @@ Der **Browser-Tab** lässt sich dagegen jederzeit schließen: Server und Stockfi
 laufen im schwarzen Fenster weiter, und `http://localhost:8811/` ist sofort wieder da.
 Nur das Schließen des Fensters beendet beides.
 
+Wird das Fenster während einer Partie geschlossen, ist die Partie verloren: Die offene Seite
+zeigt beim nächsten Zug unter dem Brett ein „Engine-Problem: …“, deine Züge werden nicht mehr
+beantwortet, und ein Neuladen der Adresse schlägt fehl. Das Schließen des Tabs mitten in einer
+Suche bricht nur diese ab (Server und EXE laufen weiter); beim nächsten Öffnen beginnt eine
+neue Partie, denn gespeichert wird nichts. Herunterfahren und Neustart beenden Server und EXE –
+danach wieder `Start Chess.bat` starten. Im Standby bzw. Ruhezustand werden beide nur pausiert
+und laufen nach dem Aufwachen weiter.
+
 Es wird nichts installiert: Der Server ist ein kleines PowerShell-Skript
 (`server.ps1`) und nutzt nur Windows-Bordmittel. **Python und Node.js sind nicht nötig.**
 
@@ -226,7 +234,7 @@ wenig npm oder Node.js.
 | „Engine-Problem: Die Stockfish-EXE reagiert nicht mehr.“ | Die Engine hat auf „stop“ nicht geantwortet und wurde beendet. „Neue Partie“ wählen – der Server startet die EXE beim nächsten Zug neu. |
 | „Engine-Problem: Die Stockfish-EXE hat nicht auf … geantwortet.“ | Die EXE reagiert nicht (z. B. blockiert ein Virenscanner den Start). Pfad prüfen, EXE testweise direkt starten, Server neu starten. |
 | „Engine-Problem: … konnte nicht gestartet werden“ | Meist ein falscher Pfad in `engine-path.txt` oder eine fehlende Datei. |
-| Alte Version läuft noch auf 8811 | Beim Start erkennt der Server eine ältere Instanz (z. B. nach einem Update) und beendet sie automatisch, damit wieder die aktuelle Version auf `http://localhost:8811/` läuft. Das alte schwarze Fenster kann danach geschlossen werden. |
+| Alte Version läuft noch auf 8811 | Beim Start erkennt der Server eine ältere Instanz (z. B. nach einem Update) und beendet sie automatisch, damit wieder die aktuelle Version auf `http://localhost:8811/` läuft. Ihr schwarzes Fenster schließt sich dabei von selbst; nur wenn sie sich nicht beenden ließ, bleibt es offen und kann dann gefahrlos geschlossen werden (der neue Server ist davon nicht betroffen). |
 | Port 8811 belegt | Nur wenn ein **anderes** Programm den Port hält, sucht der Starter den nächsten freien Port (8811–8831) und zeigt die Adresse im Fenster an. |
 | Nichts reagiert / Brett gesperrt | Stockfish rechnet noch, oder die Partie ist beendet. „Neue Partie“ hilft immer. |
 | Windows zeigt eine Sicherheitswarnung | Die Dateien liegen lokal und sind nicht signiert – „Weitere Informationen“ → „Trotzdem ausführen“. |
